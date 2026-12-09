@@ -4,24 +4,20 @@ from heapq import heappush, heappop
 
 
 def solve(data):
-    it = iter(data)
-    n = int(next(it))
-    m = int(next(it))
-    q = int(next(it))
+    nums = list(map(int, data))
+    p = 0
+    n = nums[p]
+    m = nums[p + 1]
+    q = nums[p + 2]
+    p += 3
 
-    eu = [0] * m
-    ev = [0] * m
-    ew = [0] * m
-    for i in range(m):
-        eu[i] = int(next(it))
-        ev[i] = int(next(it))
-        ew[i] = int(next(it))
+    eu = nums[p:p + 3 * m:3]
+    ev = nums[p + 1:p + 3 * m:3]
+    ew = nums[p + 2:p + 3 * m:3]
+    p += 3 * m
 
-    qs = [0] * q
-    qt = [0] * q
-    for i in range(q):
-        qs[i] = int(next(it))
-        qt[i] = int(next(it))
+    qs = nums[p:p + 2 * q:2]
+    qt = nums[p + 1:p + 2 * q:2]
 
     # adjacency in CSR form
     start = [0] * (n + 1)
@@ -34,10 +30,10 @@ def solve(data):
     adj_w = [0] * m
     for i in range(m):
         u = eu[i]
-        p = fill[u]
-        adj_to[p] = ev[i]
-        adj_w[p] = ew[i]
-        fill[u] = p + 1
+        at = fill[u]
+        adj_to[at] = ev[i]
+        adj_w[at] = ew[i]
+        fill[u] = at + 1
 
     # queries grouped by source: target -> query indexes
     by_src = {}
